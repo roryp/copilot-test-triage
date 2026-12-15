@@ -70,8 +70,14 @@ const result = await client.rpc.decisions.ask({
 ## Run it in GitHub Actions
 
 The [Triage demo](.github/workflows/triage-demo.yml) workflow runs the example tests and triages the
-failures. Start it from the **Actions** tab. The run ends red on purpose, and the job summary shows the
-triage.
+failures. It needs a `COPILOT_GITHUB_TOKEN` repository secret: a
+[fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) with the
+**Copilot Requests** permission. Usage is billed to the token owner's Copilot seat. Start the workflow
+from the **Actions** tab. The run ends red on purpose, and the job summary shows the triage.
+
+The built-in `GITHUB_TOKEN` with `copilot-requests: write` isn't enough. In a test on 2026-12-15 with
+Copilot CLI 1.0.127, it listed 29 chat models but no decision models. Without a working token, the
+triage step reports "Triage unavailable" and the build result doesn't change.
 
 To add triage to your own pipeline, copy `src/` and the `@microsoft/copilot-sdk` dependency. Then add
 two steps that run only when the tests fail:
@@ -79,7 +85,6 @@ two steps that run only when the tests fail:
 ```yaml
 permissions:
   contents: read
-  copilot-requests: write
 
 steps:
   # ... check out, set up Node.js 24 and install dependencies ...
@@ -92,14 +97,11 @@ steps:
   - if: failure()
     run: node src/cli.js target/surefire-reports/*.xml
     env:
-      GITHUB_TOKEN: ${{ github.token }}
+      COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
 ```
 
-With `copilot-requests: write`, the built-in `GITHUB_TOKEN` can call Copilot. In a personal repository,
-usage is billed to the owner's Copilot seat. An organization repository needs the **Allow use of Copilot
-CLI billed to the organization** policy. You can also set `COPILOT_GITHUB_TOKEN` to a fine-grained
-personal access token with the **Copilot Requests** permission. See
-[Copilot CLI in GitHub Actions](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions).
+See [Copilot CLI in GitHub Actions](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions)
+for how tokens and billing work.
 
 ## Good to know
 

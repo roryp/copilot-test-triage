@@ -1,12 +1,13 @@
 # Runs the example tests, which fail on purpose, then triages the failures.
 # The run always ends red: the triage step adds notes but never changes the test result.
+# Needs a COPILOT_GITHUB_TOKEN secret: a fine-grained personal access token with the
+# Copilot Requests permission. The built-in GITHUB_TOKEN lists no decision models.
 name: Triage demo
 
 on: workflow_dispatch
 
 permissions:
   contents: read
-  copilot-requests: write
 
 jobs:
   test:
@@ -31,4 +32,4 @@ jobs:
         if: failure()
         run: npm run triage
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
