@@ -24,8 +24,8 @@ npm run triage    # one Decision API request, which may use Copilot credits
 ```
 
 Each example test fails for a different reason. `applyDiscount` has a bug, the `formatPrice` test
-expects the wrong string, and `chargesUrl` needs a `PAYMENT_GATEWAY_URL` that isn't set. A live run on
-2026-12-15 returned:
+expects the wrong string, and `chargesUrl` needs a `PAYMENT_GATEWAY_URL` that isn't set. Live runs on
+2026-12-15, locally with Copilot CLI 1.0.125 and in GitHub Actions with 1.0.127, both returned:
 
 | Failed test | Suggested cause | Probability |
 |---|---|---:|
