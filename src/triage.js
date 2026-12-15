@@ -209,7 +209,10 @@ export async function triage(client, {total, failures}, {model = decisionModel, 
   // The list is absent when the runtime or account doesn't have the Decision API.
   if (!models) return failures.map(failure => unavailable(failure, "Decision API not enabled"));
   const limits = models.find(info => info.id === model)?.limits;
-  if (!limits) return failures.map(failure => unavailable(failure, `${model} is not available`));
+  if (!limits) {
+    const available = models.map(info => info.id).join(", ") || "none";
+    return failures.map(failure => unavailable(failure, `${model} is not available; decision models: ${available}`));
+  }
   const settings = {model, total, failed: failures.length, timeoutMs};
   const results = [];
   for (const batch of batches(failures, limits, settings)) results.push(...await ask(client, batch, settings));

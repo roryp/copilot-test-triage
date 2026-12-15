@@ -106,7 +106,7 @@ test("triage reports unavailable instead of guessing", async () => {
     [fakeClient(() => { throw timeout; }), {}, "timeout"],
     [fakeClient(choice("flaky")), {}, "invalid answer"],
     [fakeClient(choice("regression"), limits, "other-model"), {}, "unexpected model other-model"],
-    [fakeClient(choice("regression")), {model: "missing-model"}, "missing-model is not available"],
+    [fakeClient(choice("regression")), {model: "missing-model"}, `missing-model is not available; decision models: ${model}`],
     [{rpc: {models: {list: async () => ({models: []})}}}, {}, "Decision API not enabled"]
   ];
   for (const [client, options, note] of cases) {
