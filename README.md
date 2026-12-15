@@ -75,6 +75,10 @@ failures. It needs a `COPILOT_GITHUB_TOKEN` repository secret: a
 **Copilot Requests** permission. Usage is billed to the token owner's Copilot seat. Start the workflow
 from the **Actions** tab. The run ends red on purpose, and the job summary shows the triage.
 
+![Sequence diagram: a developer starts the Triage demo workflow from the Actions tab. The workflow job runs npm run example, where 3 of 4 tests fail, and installs Copilot CLI only because the tests failed. It runs npm run triage with junit.xml and the COPILOT_GITHUB_TOKEN secret. The triage step calls client.rpc.decisions.ask() on Microsoft Decision 1.1, validates the answers and returns the job summary and annotations, always exiting with 0. The run ends red.](docs/github-actions-sequence.png)
+
+[Editable Excalidraw source](docs/github-actions-sequence.excalidraw)
+
 The built-in `GITHUB_TOKEN` with `copilot-requests: write` isn't enough. In a test on 2026-12-15 with
 Copilot CLI 1.0.127, it listed 29 chat models but no decision models. Without a working token, the
 triage step reports "Triage unavailable" and the build result doesn't change.
