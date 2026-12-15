@@ -200,13 +200,15 @@ async function ask(client, batch, settings) {
 /** Suggests a likely cause for each failure. Never throws: problems become "unavailable". */
 export async function triage(client, {total, failures}, {model = decisionModel, timeoutMs = 30000} = {}) {
   if (!failures.length) return [];
-  let limits;
+  let models;
   try {
-    const {decisionModels = []} = await client.rpc.models.list({});
-    limits = decisionModels.find(info => info.id === model)?.limits;
+    ({decisionModels: models} = await client.rpc.models.list({}));
   } catch (error) {
     return failures.map(failure => unavailable(failure, reason(error)));
   }
+  // The list is absent when the runtime or account doesn't have the Decision API.
+  if (!models) return failures.map(failure => unavailable(failure, "Decision API not enabled"));
+  const limits = models.find(info => info.id === model)?.limits;
   if (!limits) return failures.map(failure => unavailable(failure, `${model} is not available`));
   const settings = {model, total, failed: failures.length, timeoutMs};
   const results = [];

@@ -14,8 +14,8 @@ shared context through the GitHub Copilot SDK, with every answer validated and n
 ## Try it
 
 You need Node.js 24 or later and a signed-in [GitHub Copilot CLI](https://github.com/github/copilot-cli)
-(tested with 1.0.125). The sample looks for `copilot` (`copilot.exe` on Windows) on `PATH`. Set
-`COPILOT_CLI_PATH` to use another installation.
+1.0.125 or later (tested with 1.0.125). The sample looks for `copilot` (`copilot.exe` on Windows) on
+`PATH`. Set `COPILOT_CLI_PATH` to use another installation.
 
 ```sh
 npm ci
@@ -86,7 +86,9 @@ steps:
   - name: Run unit tests
     run: mvn test   # any runner that writes JUnit XML
   - if: failure()
-    run: npm install -g @github/copilot
+    run: |
+      curl -fsSL https://gh.io/copilot-install | PREFIX="$HOME/.local" bash
+      echo "$HOME/.local/bin" >> "$GITHUB_PATH"
   - if: failure()
     run: node src/cli.js target/surefire-reports/*.xml
     env:
@@ -107,8 +109,9 @@ personal access token with the **Copilot Requests** permission. See
   pull requests from forks.
 - The sample uses `client.rpc.decisions.ask()` from SDK 2.0.9. The `client.decisions` helper in
   SDK 2.0.8 isn't in later releases.
-- The SDK's bundled runtime didn't list decision models in our tests, so the sample starts the installed
-  Copilot CLI instead.
+- The Decision API needs Copilot CLI 1.0.125 or later. The runtime bundled with SDK 2.0.9 is 1.0.122,
+  and the npm package `@github/copilot` was on 1.0.123, so the sample starts an installed CLI and CI
+  installs the latest release with the official install script.
 - Set `TRIAGE_MODEL=gpt-6-luna-decisions` to try the other decision model.
 
 ## Tests

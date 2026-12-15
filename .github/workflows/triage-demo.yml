@@ -20,9 +20,13 @@ jobs:
       - run: npm ci
       - name: Run unit tests
         run: npm run example
+      # The Decision API needs Copilot CLI 1.0.125 or later. The npm package was still on 1.0.123
+      # when this was written, so install the latest release instead.
       - name: Install Copilot CLI
         if: failure()
-        run: npm install -g @github/copilot
+        run: |
+          curl -fsSL https://gh.io/copilot-install | PREFIX="$HOME/.local" bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Triage failed tests
         if: failure()
         run: npm run triage

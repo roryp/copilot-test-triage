@@ -28,6 +28,7 @@ const client = createClient();
 let results;
 try {
   await client.start();
+  console.log(`Copilot runtime ${(await client.getStatus()).version}`);
   results = await triage(client, {total, failures: withSource(failures)}, {model});
 } catch (error) {
   results = failures.map(failure => ({...failure, cause: "unavailable", note: error.message}));
