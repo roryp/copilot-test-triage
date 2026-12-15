@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="com.shop.CartTest" tests="4" failures="1" errors="1" skipped="1">
+    <testcase name="addsSubtotal" classname="com.shop.CartTest" time="0.002"/>
+    <testcase name="appliesDiscount" classname="com.shop.CartTest" time="0.004">
+      <failure message="expected: &lt;180&gt; but was: &lt;190&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <180> but was: <190>
+	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:151)
+	at com.shop.CartTest.appliesDiscount(CartTest.java:21)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+]]></failure>
+      <system-out><![CDATA[Applying discount <failure> to cart]]></system-out>
+    </testcase>
+    <testcase name="loadsTaxRates" classname="com.shop.CartTest" time="0.001">
+      <error message="Connection refused" type="java.net.ConnectException">java.net.ConnectException: Connection refused
+	at com.shop.TaxClient.load(TaxClient.java:40)
+	at com.shop.CartTest.loadsTaxRates(CartTest.java:33)</error>
+    </testcase>
+    <testcase name="formatsPrice" classname="com.shop.CartTest" time="0">
+      <skipped/>
+    </testcase>
+  </testsuite>
+</testsuites>

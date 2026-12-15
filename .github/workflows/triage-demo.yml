@@ -1,0 +1,30 @@
+# Runs the example tests, which fail on purpose, then triages the failures.
+# The run always ends red: the triage step adds notes but never changes the test result.
+name: Triage demo
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  copilot-requests: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Run unit tests
+        run: npm run example
+      - name: Install Copilot CLI
+        if: failure()
+        run: npm install -g @github/copilot
+      - name: Triage failed tests
+        if: failure()
+        run: npm run triage
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
